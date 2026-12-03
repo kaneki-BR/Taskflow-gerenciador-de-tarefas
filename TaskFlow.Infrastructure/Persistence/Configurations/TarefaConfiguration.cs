@@ -44,6 +44,8 @@ public class TarefaConfiguration : IEntityTypeConfiguration<Tarefa>
 
         builder.Property(t => t.Ativo)
             .HasColumnName("ATIVO")
+            .HasColumnType("NUMBER(1)")
+            .HasConversion<int>()
             .IsRequired();
 
         // Filtro global: consultas padrão ignoram automaticamente registros desativados (Soft Delete)
